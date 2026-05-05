@@ -1,0 +1,340 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "QianfanOCR_DocumentInputs",
+      "title": "Qianfan OCR - Document Inputs",
+      "pos": [
+        80,
+        160
+      ],
+      "size": [
+        500,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "file_paths",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QianfanOCR_DocumentInputs",
+        "description": "Procura PDFs/imagens em input/qianfan_ocr_inbox e gera uma lista de caminhos."
+      },
+      "widgets_values": [
+        "input/qianfan_ocr_inbox",
+        "*.pdf;*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.tif;*.tiff",
+        true,
+        true,
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "QianfanOCR_LoadModel",
+      "title": "Qianfan OCR - Load Model",
+      "pos": [
+        80,
+        490
+      ],
+      "size": [
+        500,
+        250
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "QIANFAN_OCR_MODEL",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "model_info_json",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QianfanOCR_LoadModel",
+        "description": "Carrega baidu/Qianfan-OCR dentro do ComfyUI via Transformers."
+      },
+      "widgets_values": [
+        "baidu/Qianfan-OCR",
+        "auto",
+        "float16",
+        "none",
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "type": "QianfanOCR_Run",
+      "title": "Qianfan OCR - Run OCR",
+      "pos": [
+        680,
+        180
+      ],
+      "size": [
+        660,
+        520
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "QIANFAN_OCR_MODEL",
+          "link": 2
+        },
+        {
+          "name": "file_paths",
+          "type": "STRING",
+          "link": 1
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "custom_prompt",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pages_json",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "text_total",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "markdown_total",
+          "type": "STRING",
+          "links": [
+            5
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "page_images",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QianfanOCR_Run",
+        "description": "Processa cada PDF/imagem/página e consolida OCR."
+      },
+      "widgets_values": [
+        "markdown",
+        180,
+        0,
+        1600,
+        2048,
+        0.0,
+        true,
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "QianfanOCR_SaveResult",
+      "title": "Qianfan OCR - Save Result",
+      "pos": [
+        1440,
+        230
+      ],
+      "size": [
+        520,
+        360
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pages_json",
+          "type": "STRING",
+          "link": 3
+        },
+        {
+          "name": "text_total",
+          "type": "STRING",
+          "link": 4
+        },
+        {
+          "name": "markdown_total",
+          "type": "STRING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "pages_json_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "text_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "markdown_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QianfanOCR_SaveResult",
+        "description": "Salva pages.json, total.txt, total.md e arquivos por página."
+      },
+      "widgets_values": [
+        "qianfan_ocr",
+        "ocr",
+        true,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "type": "QianfanOCR_HealthCheck",
+      "title": "Qianfan OCR - Health Check",
+      "pos": [
+        80,
+        40
+      ],
+      "size": [
+        500,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QianfanOCR_HealthCheck",
+        "description": "Se este node aparece com nome bonito, o custom node carregou."
+      },
+      "widgets_values": [
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      1,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "QIANFAN_OCR_MODEL"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      3,
+      1,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      5,
+      3,
+      2,
+      4,
+      2,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Qianfan OCR dentro do ComfyUI",
+      "bounding": [
+        40,
+        10,
+        1960,
+        760
+      ],
+      "color": "#3f789e",
+      "font_size": 24
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "note": "Se os widgets aparecerem como UNKNOWN e os nodes com X vermelho, o custom node nao carregou; veja README e console do ComfyUI."
+  },
+  "version": 0.4
+}
